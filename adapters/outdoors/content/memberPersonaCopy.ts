@@ -1,0 +1,38 @@
+/** Member persona card — outdoors adapter pack (REF-8). */
+import {
+  MEMBER_CARD_ABOUT_HEADING,
+  MEMBER_CARD_CREATE_FLOW_HEADING,
+  MEMBER_CARD_CREDENTIALS_HEADING,
+  MEMBER_CARD_GUEST_CONNECT_HINT,
+  MEMBER_CARD_JOINED_HEADING,
+  MEMBER_CARD_LANGUAGES_HEADING,
+  MEMBER_CARD_ON_THE_TRAIL_HEADING,
+  MEMBER_CARD_OPEN_TO_HEADING,
+  MEMBER_CARD_OPEN_TO_INTERESTS_LABEL,
+  MEMBER_CARD_OPEN_TO_LABEL_AS,
+  MEMBER_CARD_OPEN_TO_LABEL_WHEN,
+  MEMBER_CARD_OPEN_TO_LABEL_WHERE,
+  MEMBER_CARD_OUTDOOR_SKILLS_HEADING,
+  MEMBER_CARD_SOCIAL_HEADING,
+  MEMBER_PUBLIC_PREVIEW_BANNER_HINT,
+  MEMBER_PUBLIC_PREVIEW_HUB_HINT,
+} from '../../../src/content/memberCard';
+
+export const memberPersonaCopy = {
+  cardAboutHeading: (): string => MEMBER_CARD_ABOUT_HEADING,
+  cardLanguagesHeading: (): string => MEMBER_CARD_LANGUAGES_HEADING,
+  cardSocialHeading: (): string => MEMBER_CARD_SOCIAL_HEADING,
+  cardOpenToHeading: (): string => MEMBER_CARD_OPEN_TO_HEADING,
+  cardOnTheTrailHeading: (): string => MEMBER_CARD_ON_THE_TRAIL_HEADING,
+  cardHostingNextHeading: (): string => MEMBER_CARD_CREATE_FLOW_HEADING,
+  cardJoinedHeading: (): string => MEMBER_CARD_JOINED_HEADING,
+  cardGuestConnectHint: (): string => MEMBER_CARD_GUEST_CONNECT_HINT,
+  cardCredentialsHeading: (): string => MEMBER_CARD_CREDENTIALS_HEADING,
+  cardSkillsHeading: (): string => MEMBER_CARD_OUTDOOR_SKILLS_HEADING,
+  cardOpenToInterestsLabel: (): string => MEMBER_CARD_OPEN_TO_INTERESTS_LABEL,
+  cardOpenToWhenLabel: (): string => MEMBER_CARD_OPEN_TO_LABEL_WHEN,
+  cardOpenToWhereLabel: (): string => MEMBER_CARD_OPEN_TO_LABEL_WHERE,
+  cardOpenToAsLabel: (): string => MEMBER_CARD_OPEN_TO_LABEL_AS,
+  publicPreviewHubHint: (): string => MEMBER_PUBLIC_PREVIEW_HUB_HINT,
+  publicPreviewBannerHint: (): string => MEMBER_PUBLIC_PREVIEW_BANNER_HINT,
+} as const;
