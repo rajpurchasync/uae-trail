@@ -1,0 +1,38 @@
+# UAE Trail consumer repo — Layer D + pin validation (full runtime: composite workspace in workshop).
+name: Consumer CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  layer-d-and-pin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24.22.0
+
+      - name: MAP_IT_PLATFORM_REF.json present
+        run: test -f MAP_IT_PLATFORM_REF.json
+
+      - name: Pin fields
+        run: |
+          node -e "
+          const p=require('./MAP_IT_PLATFORM_REF.json');
+          if (!p.tag?.startsWith('map-it-v')) throw new Error('tag');
+          if ((p.commitSha||'').length !== 40) throw new Error('commitSha');
+          "
+
+      - name: Layer D roots
+        run: |
+          test -d adapters/outdoors
+          test -f docs/NORTHSTAR.md
+
+      - name: Outdoors adapter smoke (workshop composite doc)
+        run: |
+          echo "Runnable verify:adapter:outdoors — npm run composite:uae-trail-workspace in workshop monorepo"
